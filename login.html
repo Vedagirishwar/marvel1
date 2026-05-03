@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marvel Universe | Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+<style>
+
+*{box-sizing:border-box;}
+
+body{
+margin:0;
+font-family:Arial;
+height:100vh;
+background:url("https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?auto=format&fit=crop&w=1470&q=80") no-repeat center center fixed;
+background-size:cover;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+body::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.75);
+}
+
+.login-box{
+position:relative;
+background:#111;
+width:360px;
+padding:30px;
+border-radius:12px;
+border:2px solid #e62429;
+box-shadow:0 0 25px #e62429;
+color:white;
+}
+
+h2{
+text-align:center;
+font-family:'Bebas Neue';
+letter-spacing:2px;
+font-size:32px;
+color:#e62429;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:12px;
+border-radius:6px;
+border:1px solid #444;
+background:#222;
+color:white;
+}
+
+input:focus{
+outline:none;
+border:1px solid #e62429;
+}
+
+button{
+width:100%;
+margin-top:20px;
+padding:12px;
+background:#e62429;
+color:white;
+font-weight:bold;
+border:none;
+border-radius:6px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff2a30;
+box-shadow:0 0 15px #e62429;
+}
+
+.register-link{
+text-align:center;
+margin-top:15px;
+}
+
+.register-link a{
+color:#e62429;
+text-decoration:none;
+font-weight:bold;
+}
+
+#msg{
+text-align:center;
+margin-top:12px;
+min-height:40px;
+}
+
+/* Toggle Button Style */
+#toggleMode{
+background:#222;
+border:1px solid #e62429;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h2 id="title">MARVEL UNIVERSE<br>LOGIN</h2>
+
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+
+<button type="button" id="loginBtn">LOGIN</button>
+
+<!-- 🔐 TOGGLE BUTTON -->
+<button type="button" id="toggleMode">🔐 Switch to Admin Login</button>
+
+<p id="msg"></p>
+
+<div class="register-link">
+New Hero? <a href="register.html">Register</a>
+</div>
+
+</div>
+
+<script>
+
+/* Mode variable */
+let isAdmin = false;
+
+/* Toggle function */
+document.getElementById("toggleMode").onclick = function(){
+
+isAdmin = !isAdmin;
+
+const title = document.getElementById("title");
+const btn = document.getElementById("toggleMode");
+
+if(isAdmin){
+title.innerHTML = "ADMIN LOGIN";
+btn.innerHTML = "👤 Switch to User Login";
+btn.style.border = "1px solid gold";
+btn.style.color = "gold";
+}else{
+title.innerHTML = "MARVEL UNIVERSE<br>LOGIN";
+btn.innerHTML = "🔐 Switch to Admin Login";
+btn.style.border = "1px solid #e62429";
+btn.style.color = "#e62429";
+}
+
+}
+
+/* Login function */
+document.getElementById("loginBtn").onclick = function(){
+
+const msg = document.getElementById("msg");
+msg.style.color = "#ff4444";
+msg.innerHTML = "";
+
+const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value.trim();
+
+/* Validation */
+if(email === ""){
+msg.innerHTML = "⚠ Enter your email!";
+return;
+}
+
+if(password === ""){
+msg.innerHTML = "⚠ Enter your password!";
+return;
+}
+
+/* Switch between user/admin */
+const url = isAdmin ? "admin_login.php" : "login.php";
+
+/* Send request */
+fetch(url,{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/x-www-form-urlencoded"
+},
+
+body:`email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+
+})
+
+.then(res => res.text())
+
+.then(data => {
+
+if(data === "success"){
+
+msg.style.color = "#00ff9c";
+
+if(isAdmin){
+msg.innerHTML = "✔ Admin Logged In";
+setTimeout(() => {
+window.location.href = "admin_dashboard.php";
+},1500);
+}else{
+msg.innerHTML = "✔ Welcome!";
+setTimeout(() => {
+window.location.href = "home.php";
+},1500);
+}
+
+}else{
+msg.innerHTML = "⚠ Invalid Email or Password";
+}
+
+})
+
+.catch(()=>{
+msg.innerHTML = "⚠ Server error";
+});
+
+}
+
+</script>
+
+</body>
+</html>

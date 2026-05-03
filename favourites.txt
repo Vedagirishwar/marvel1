@@ -1,0 +1,124 @@
+php
+<?php
+$conn = new mysqli("localhost","root","","marvel_db");
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>My Favourite Heroes</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0b0b0b;
+color:white;
+margin:0;
+}
+
+.navbar{
+background:#111;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+}
+
+.logo{
+color:red;
+font-size:24px;
+font-weight:bold;
+}
+
+.nav-links a{
+color:white;
+margin-left:20px;
+text-decoration:none;
+}
+
+.nav-links a:hover{
+color:red;
+}
+
+.container{
+padding:50px;
+text-align:center;
+}
+
+.hero-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+.hero-card{
+background:#1c1c1c;
+padding:20px;
+border-radius:10px;
+}
+
+.remove-btn{
+background:red;
+border:none;
+padding:10px;
+color:white;
+margin-top:10px;
+cursor:pointer;
+border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="logo">MARVEL</div>
+
+<div class="nav-links">
+<a href="home.php">Home</a>
+<a href="news.php">News</a>
+<a href="favourites.php">Favourites</a>
+<a href="logout.php">Logout</a>
+</div>
+
+</div>
+
+<div class="container">
+
+<h1>My Favourite Heroes</h1>
+
+<div class="hero-grid">
+
+<?php
+
+$result = $conn->query("SELECT * FROM favourites");
+
+while($row = $result->fetch_assoc()){
+
+echo "<div class='hero-card'>";
+
+echo "<h3>".$row['hero_name']."</h3>";
+
+echo "<form method='POST' action='remove_favourite.php'>
+<input type='hidden' name='id' value='".$row['id']."'>
+<button class='remove-btn'>Remove</button>
+</form>";
+
+echo "</div>";
+
+}
+
+?>
+
+</div>
+
+</div>
+
+</body>
+</html>
+```
